@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Host URLs use https://localhost:3000 for dev; replace with your GitHub/Cloudflare Pages origin for production. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  <Id>6f1c3a52-9d0e-4b7a-8c2e-3b5f0d7a1e94</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>CHEHTA, Bond University</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="CHEHTA-PSA_APP"/>
+  <Description DefaultValue="Open-source probabilistic sensitivity analysis and value of information for health economic models."/>
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://localhost:3000/taskpane.html"/>
+  <AppDomains><AppDomain>https://localhost:3000</AppDomain></AppDomains>
+  <Hosts><Host Name="Workbook"/></Hosts>
+  <Requirements><Sets DefaultMinVersion="1.14"><Set Name="ExcelApi" MinVersion="1.14"/></Sets></Requirements>
+  <DefaultSettings><SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <GetStarted><Title resid="GS.Title"/><Description resid="GS.Desc"/><LearnMoreUrl resid="Taskpane.Url"/></GetStarted>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="CHEHTA.Tab">
+              <Group id="Grp.Inputs">
+                <Label resid="G.Inputs"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="Btn.defineDistribution">
+                  <Label resid="L.defineDistribution"/>
+                  <Supertip><Title resid="L.defineDistribution"/><Description resid="D.defineDistribution"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineDistribution.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.defineOutput">
+                  <Label resid="L.defineOutput"/>
+                  <Supertip><Title resid="L.defineOutput"/><Description resid="D.defineOutput"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineOutput.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.defineCorrelation">
+                  <Label resid="L.defineCorrelation"/>
+                  <Supertip><Title resid="L.defineCorrelation"/><Description resid="D.defineCorrelation"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>defineCorrelation</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.defineSimtable">
+                  <Label resid="L.defineSimtable"/>
+                  <Supertip><Title resid="L.defineSimtable"/><Description resid="D.defineSimtable"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineSimtable.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.defineScenarios">
+                  <Label resid="L.defineScenarios"/>
+                  <Supertip><Title resid="L.defineScenarios"/><Description resid="D.defineScenarios"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineScenarios.Url"/></Action>
+                </Control>
+              </Group>
+              <Group id="Grp.Run">
+                <Label resid="G.Run"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="Btn.openSettings">
+                  <Label resid="L.openSettings"/>
+                  <Supertip><Title resid="L.openSettings"/><Description resid="D.openSettings"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openSettings.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.runPreflight">
+                  <Label resid="L.runPreflight"/>
+                  <Supertip><Title resid="L.runPreflight"/><Description resid="D.runPreflight"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.runPreflight.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.runSimulate">
+                  <Label resid="L.runSimulate"/>
+                  <Supertip><Title resid="L.runSimulate"/><Description resid="D.runSimulate"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.runSimulate.Url"/></Action>
+                </Control>
+              </Group>
+              <Group id="Grp.Value">
+                <Label resid="G.Value"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="Btn.openResults">
+                  <Label resid="L.openResults"/>
+                  <Supertip><Title resid="L.openResults"/><Description resid="D.openResults"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>openResults</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.openCEPlane">
+                  <Label resid="L.openCEPlane"/>
+                  <Supertip><Title resid="L.openCEPlane"/><Description resid="D.openCEPlane"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>openCEPlane</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.openCEAC">
+                  <Label resid="L.openCEAC"/>
+                  <Supertip><Title resid="L.openCEAC"/><Description resid="D.openCEAC"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>openCEAC</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.openEVPI">
+                  <Label resid="L.openEVPI"/>
+                  <Supertip><Title resid="L.openEVPI"/><Description resid="D.openEVPI"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>openEVPI</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.openTornado">
+                  <Label resid="L.openTornado"/>
+                  <Supertip><Title resid="L.openTornado"/><Description resid="D.openTornado"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>openTornado</FunctionName></Action>
+                </Control>
+              </Group>
+              <Group id="Grp.Export">
+                <Label resid="G.Export"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="Btn.exportToSheet">
+                  <Label resid="L.exportToSheet"/>
+                  <Supertip><Title resid="L.exportToSheet"/><Description resid="D.exportToSheet"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>exportToSheet</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.exportRBundle">
+                  <Label resid="L.exportRBundle"/>
+                  <Supertip><Title resid="L.exportRBundle"/><Description resid="D.exportRBundle"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>exportRBundle</FunctionName></Action>
+                </Control>
+              </Group>
+              <Group id="Grp.Learn">
+                <Label resid="G.Learn"/>
+                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Control xsi:type="Button" id="Btn.openBriggs">
+                  <Label resid="L.openBriggs"/>
+                  <Supertip><Title resid="L.openBriggs"/><Description resid="D.openBriggs"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openBriggs.Url"/></Action>
+                </Control>
+                <Control xsi:type="Button" id="Btn.openAbout">
+                  <Label resid="L.openAbout"/>
+                  <Supertip><Title resid="L.openAbout"/><Description resid="D.openAbout"/></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openAbout.Url"/></Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="CustomFunctions">
+            <Script><SourceLocation resid="Functions.Script.Url"/></Script>
+            <Page><SourceLocation resid="Functions.Page.Url"/></Page>
+            <Metadata><SourceLocation resid="Functions.Metadata.Url"/></Metadata>
+            <Namespace resid="Functions.Namespace"/>
+          </ExtensionPoint>
+        </AllFormFactors>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
+        <bt:Url id="Taskpane.defineDistribution.Url" DefaultValue="https://localhost:3000/taskpane.html?view=distribution"/>
+        <bt:Url id="Taskpane.defineOutput.Url" DefaultValue="https://localhost:3000/taskpane.html?view=output"/>
+        <bt:Url id="Taskpane.defineSimtable.Url" DefaultValue="https://localhost:3000/taskpane.html?view=simtable"/>
+        <bt:Url id="Taskpane.defineScenarios.Url" DefaultValue="https://localhost:3000/taskpane.html?view=scenarios"/>
+        <bt:Url id="Taskpane.openSettings.Url" DefaultValue="https://localhost:3000/taskpane.html?view=settings"/>
+        <bt:Url id="Taskpane.runPreflight.Url" DefaultValue="https://localhost:3000/taskpane.html?view=preflight"/>
+        <bt:Url id="Taskpane.runSimulate.Url" DefaultValue="https://localhost:3000/taskpane.html?view=simulate"/>
+        <bt:Url id="Taskpane.openBriggs.Url" DefaultValue="https://localhost:3000/taskpane.html?view=examples"/>
+        <bt:Url id="Taskpane.openAbout.Url" DefaultValue="https://localhost:3000/taskpane.html?view=about"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands.html"/>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://localhost:3000/functions.js"/>
+        <bt:Url id="Functions.Page.Url" DefaultValue="https://localhost:3000/functions.html"/>
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://localhost:3000/functions.json"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="CHEHTA-PSA_APP"/>
+        <bt:String id="Functions.Namespace" DefaultValue="CHEHTA"/>
+        <bt:String id="GS.Title" DefaultValue="CHEHTA-PSA_APP is ready"/>
+        <bt:String id="G.Inputs" DefaultValue="Model Inputs"/>
+        <bt:String id="L.defineDistribution" DefaultValue="Distribution"/>
+        <bt:String id="L.defineOutput" DefaultValue="Output"/>
+        <bt:String id="L.defineCorrelation" DefaultValue="Correlation"/>
+        <bt:String id="L.defineSimtable" DefaultValue="Simtable"/>
+        <bt:String id="L.defineScenarios" DefaultValue="Scenarios"/>
+        <bt:String id="G.Run" DefaultValue="Run PSA"/>
+        <bt:String id="L.openSettings" DefaultValue="Settings"/>
+        <bt:String id="L.runPreflight" DefaultValue="Pre-Flight Check"/>
+        <bt:String id="L.runSimulate" DefaultValue="Simulate"/>
+        <bt:String id="G.Value" DefaultValue="Value &amp; Results"/>
+        <bt:String id="L.openResults" DefaultValue="Results Dashboard"/>
+        <bt:String id="L.openCEPlane" DefaultValue="CE Plane"/>
+        <bt:String id="L.openCEAC" DefaultValue="CEAC / CEAF"/>
+        <bt:String id="L.openEVPI" DefaultValue="EVPI / EVPPI"/>
+        <bt:String id="L.openTornado" DefaultValue="Tornado"/>
+        <bt:String id="G.Export" DefaultValue="Validation &amp; Export"/>
+        <bt:String id="L.exportToSheet" DefaultValue="Export to Sheet"/>
+        <bt:String id="L.exportRBundle" DefaultValue="R Validation Bundle"/>
+        <bt:String id="G.Learn" DefaultValue="Learn"/>
+        <bt:String id="L.openBriggs" DefaultValue="Briggs Examples"/>
+        <bt:String id="L.openAbout" DefaultValue="About / Docs"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GS.Desc" DefaultValue="Open the CHEHTA-PSA_APP tab to configure and run PSA."/>
+        <bt:String id="D.defineDistribution" DefaultValue="Distribution (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.defineOutput" DefaultValue="Output (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.defineCorrelation" DefaultValue="Correlation (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.defineSimtable" DefaultValue="Simtable (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.defineScenarios" DefaultValue="Scenarios (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openSettings" DefaultValue="Settings (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.runPreflight" DefaultValue="Pre-Flight Check (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.runSimulate" DefaultValue="Simulate (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openResults" DefaultValue="Results Dashboard (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openCEPlane" DefaultValue="CE Plane (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openCEAC" DefaultValue="CEAC / CEAF (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openEVPI" DefaultValue="EVPI / EVPPI (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openTornado" DefaultValue="Tornado (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.exportToSheet" DefaultValue="Export to Sheet (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.exportRBundle" DefaultValue="R Validation Bundle (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openBriggs" DefaultValue="Briggs Examples (CHEHTA-PSA_APP)"/>
+        <bt:String id="D.openAbout" DefaultValue="About / Docs (CHEHTA-PSA_APP)"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

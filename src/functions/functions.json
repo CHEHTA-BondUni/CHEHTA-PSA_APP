@@ -1,0 +1,326 @@
+{
+  "functions": [
+    {
+      "id": "PSA_NORMAL",
+      "name": "PSA_NORMAL",
+      "description": "Normal(mean, sd). Returns the mean outside simulation.",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "mean",
+          "description": "Mean",
+          "type": "number"
+        },
+        {
+          "name": "sd",
+          "description": "Standard deviation (≥ 0)",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_LOGNORMAL",
+      "name": "PSA_LOGNORMAL",
+      "description": "LogNormal(mu, sigma) on the log scale. Returns exp(mu + sigma²/2).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "mu",
+          "description": "Mean of log values",
+          "type": "number"
+        },
+        {
+          "name": "sigma",
+          "description": "SD of log values (≥ 0)",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_LOGNORMALMEANSE",
+      "name": "PSA_LOGNORMALMEANSE",
+      "description": "LogNormal from arithmetic mean and SE (method of moments).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "mean",
+          "description": "Mean (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "se",
+          "description": "Standard error (≥ 0)",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_TRIANGULAR",
+      "name": "PSA_TRIANGULAR",
+      "description": "Triangular(min, mode, max).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "min",
+          "description": "Minimum",
+          "type": "number"
+        },
+        {
+          "name": "mode",
+          "description": "Most likely",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "description": "Maximum",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_UNIFORM",
+      "name": "PSA_UNIFORM",
+      "description": "Uniform(min, max).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "min",
+          "description": "Minimum",
+          "type": "number"
+        },
+        {
+          "name": "max",
+          "description": "Maximum",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_BETA",
+      "name": "PSA_BETA",
+      "description": "Beta(alpha, beta) optionally rescaled to [min, max].",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "alpha",
+          "description": "Alpha (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "beta",
+          "description": "Beta (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "min",
+          "description": "Lower bound (default 0)",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "description": "Upper bound (default 1)",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_BETAMEANSE",
+      "name": "PSA_BETAMEANSE",
+      "description": "Beta from mean and SE on [min, max] (method of moments).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "mean",
+          "description": "Mean",
+          "type": "number"
+        },
+        {
+          "name": "se",
+          "description": "Standard error (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "min",
+          "description": "Lower bound (default 0)",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "description": "Upper bound (default 1)",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_GAMMA",
+      "name": "PSA_GAMMA",
+      "description": "Gamma(shape, scale).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "shape",
+          "description": "Shape k (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "scale",
+          "description": "Scale θ (> 0)",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_GAMMAMEANSE",
+      "name": "PSA_GAMMAMEANSE",
+      "description": "Gamma from mean and SE (method of moments).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "mean",
+          "description": "Mean (> 0)",
+          "type": "number"
+        },
+        {
+          "name": "se",
+          "description": "Standard error (> 0)",
+          "type": "number"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_DIRICHLET",
+      "name": "PSA_DIRICHLET",
+      "description": "Dirichlet(alphas). Spills expected proportions; optional 1-based index returns one element.",
+      "result": {
+        "type": "number",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "alphas",
+          "description": "Range of alpha values (> 0)",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "index",
+          "description": "1-based element",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_MULTIVARIATENORMAL",
+      "name": "PSA_MULTIVARIATENORMAL",
+      "description": "Multivariate normal(means, covariance). Spills means; optional 1-based index.",
+      "result": {
+        "type": "number",
+        "dimensionality": "matrix"
+      },
+      "parameters": [
+        {
+          "name": "means",
+          "description": "Range of means",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "covMatrix",
+          "description": "Covariance matrix (symmetric PSD)",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "index",
+          "description": "1-based element",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_SIMTABLE",
+      "name": "PSA_SIMTABLE",
+      "description": "Scenario table: returns the value for the active scenario (scenario 1 outside simulation).",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "values",
+          "description": "Range of scenario values",
+          "type": "number",
+          "dimensionality": "matrix"
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    },
+    {
+      "id": "PSA_OUTPUT",
+      "name": "PSA_OUTPUT",
+      "description": "Marks a model output for collection during simulation; returns value unchanged.",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "value",
+          "description": "Output value",
+          "type": "number"
+        },
+        {
+          "name": "name",
+          "description": "Output label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "helpUrl": "https://localhost:3000/taskpane.html"
+    }
+  ]
+}
