@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Host URLs use https://localhost:3000 for dev; replace with your GitHub/Cloudflare Pages origin for production. -->
+<!-- Host URLs use https://chehta-bonduni.github.io/CHEHTA-PSA_APP for dev; replace with your GitHub/Cloudflare Pages origin for production. -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
@@ -11,13 +11,13 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="CHEHTA-PSA_APP"/>
   <Description DefaultValue="Open-source probabilistic sensitivity analysis and value of information for health economic models."/>
-  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-80.png"/>
-  <SupportUrl DefaultValue="https://localhost:3000/taskpane.html"/>
-  <AppDomains><AppDomain>https://localhost:3000</AppDomain></AppDomains>
+  <IconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-80.png"/>
+  <SupportUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html"/>
+  <AppDomains><AppDomain>https://chehta-bonduni.github.io/CHEHTA-PSA_APP</AppDomain></AppDomains>
   <Hosts><Host Name="Workbook"/></Hosts>
   <Requirements><Sets DefaultMinVersion="1.14"><Set Name="ExcelApi" MinVersion="1.14"/></Sets></Requirements>
-  <DefaultSettings><SourceLocation DefaultValue="https://localhost:3000/taskpane.html"/></DefaultSettings>
+  <DefaultSettings><SourceLocation DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html"/></DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Hosts>
@@ -165,25 +165,25 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://localhost:3000/assets/icon-16.png"/>
-        <bt:Image id="Icon.32" DefaultValue="https://localhost:3000/assets/icon-32.png"/>
-        <bt:Image id="Icon.80" DefaultValue="https://localhost:3000/assets/icon-80.png"/>
+        <bt:Image id="Icon.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Taskpane.Url" DefaultValue="https://localhost:3000/taskpane.html"/>
-        <bt:Url id="Taskpane.defineDistribution.Url" DefaultValue="https://localhost:3000/taskpane.html?view=distribution"/>
-        <bt:Url id="Taskpane.defineOutput.Url" DefaultValue="https://localhost:3000/taskpane.html?view=output"/>
-        <bt:Url id="Taskpane.defineSimtable.Url" DefaultValue="https://localhost:3000/taskpane.html?view=simtable"/>
-        <bt:Url id="Taskpane.defineScenarios.Url" DefaultValue="https://localhost:3000/taskpane.html?view=scenarios"/>
-        <bt:Url id="Taskpane.openSettings.Url" DefaultValue="https://localhost:3000/taskpane.html?view=settings"/>
-        <bt:Url id="Taskpane.runPreflight.Url" DefaultValue="https://localhost:3000/taskpane.html?view=preflight"/>
-        <bt:Url id="Taskpane.runSimulate.Url" DefaultValue="https://localhost:3000/taskpane.html?view=simulate"/>
-        <bt:Url id="Taskpane.openBriggs.Url" DefaultValue="https://localhost:3000/taskpane.html?view=examples"/>
-        <bt:Url id="Taskpane.openAbout.Url" DefaultValue="https://localhost:3000/taskpane.html?view=about"/>
-        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands.html"/>
-        <bt:Url id="Functions.Script.Url" DefaultValue="https://localhost:3000/functions.js"/>
-        <bt:Url id="Functions.Page.Url" DefaultValue="https://localhost:3000/functions.html"/>
-        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://localhost:3000/functions.json"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html"/>
+        <bt:Url id="Taskpane.defineDistribution.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=distribution"/>
+        <bt:Url id="Taskpane.defineOutput.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=output"/>
+        <bt:Url id="Taskpane.defineSimtable.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=simtable"/>
+        <bt:Url id="Taskpane.defineScenarios.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=scenarios"/>
+        <bt:Url id="Taskpane.openSettings.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=settings"/>
+        <bt:Url id="Taskpane.runPreflight.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=preflight"/>
+        <bt:Url id="Taskpane.runSimulate.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=simulate"/>
+        <bt:Url id="Taskpane.openBriggs.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=examples"/>
+        <bt:Url id="Taskpane.openAbout.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html?view=about"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/commands.html"/>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/functions.js"/>
+        <bt:Url id="Functions.Page.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/functions.html"/>
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/functions.json"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Tab.Label" DefaultValue="CHEHTA-PSA_APP"/>
