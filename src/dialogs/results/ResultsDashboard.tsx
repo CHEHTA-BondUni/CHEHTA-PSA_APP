@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Dropdown, MessageBar, MessageBarBody, Option, Slider, Spinner, Text, makeStyles, tokens } from '@fluentui/react-components';
-import { bond } from '../../theme/bondTheme';
+import { Button, Dropdown, MessageBar, MessageBarBody, Option, Slider, Spinner, Text, makeStyles } from '@fluentui/react-components';
+import { ChevronDown16Regular, ChevronUp16Regular, Options20Regular } from '@fluentui/react-icons';
+import { borderBox, primaryButton, ui } from '../../theme/theme';
+import { loadPlotOptions, savePlotOptions, type PlotOptions } from '../../theme/plotOptions';
+import { PlotOptionsPanel } from './components/PlotOptionsPanel';
 import { PENDING_VIEW_KEY } from '../../commands/handlers';
 import { evpi, fromScenario, meanInmb, probCostEffective, type PsaData } from '../../heor';
 import { onParentStatus, requestPayload, sendToParent, type DashboardPayload } from '../../office/dialogBridge';
@@ -13,16 +16,17 @@ import { NavRail, VIEWS, type ViewId } from './components/NavRail';
 import { CEACView, CEPlaneView, DistributionsView, EVPIView, OverviewView, RValidationView, TornadoView, type ViewProps } from './views/Views';
 
 const useStyles = makeStyles({
-  root: { display: 'grid', gridTemplateRows: 'auto auto 1fr', minHeight: '100vh' },
+  root: { display: 'flex', flexDirection: 'column', minHeight: '100vh' },
+  root2: { background: ui.bg, color: ui.text },
   header: {
-    background: bond.navy, color: bond.white, display: 'flex', alignItems: 'center', gap: '16px',
-    padding: '10px 20px', borderBottom: `4px solid ${bond.gold}`, flexWrap: 'wrap',
+    background: ui.header, color: ui.text, display: 'flex', alignItems: 'center', gap: '16px',
+    padding: '8px 20px', borderBottom: borderBox, flexWrap: 'wrap',
   },
   slider: { minWidth: '260px', flex: 1, display: 'flex', alignItems: 'center', gap: '8px' },
-  kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', padding: '12px 20px' },
-  main: { display: 'grid', gridTemplateColumns: '210px 1fr', minHeight: 0 },
-  work: { padding: '16px 20px', backgroundColor: tokens.colorNeutralBackground2, overflow: 'auto' },
-  chip: { background: bond.gold, color: bond.onGold, padding: '2px 8px', borderRadius: '4px', fontWeight: 600 },
+  kpis: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: '12px', padding: '12px 20px', background: ui.bg, borderBottom: borderBox },
+  main: { display: 'grid', gridTemplateColumns: '210px 1fr', flex: 1, minHeight: 0, background: ui.bg },
+  work: { padding: '16px 20px', backgroundColor: ui.bg, overflow: 'auto' },
+  chip: { background: ui.bg, color: ui.text, border: borderBox, padding: '2px 8px', borderRadius: '4px', fontWeight: 700, whiteSpace: 'nowrap' },
 });
 
 export function ResultsDashboard() {
@@ -33,6 +37,9 @@ export function ResultsDashboard() {
   const [wtp, setWtp] = useState(50000);
   const [pair, setPair] = useState<[number, number]>([0, 1]);
   const [status, setStatus] = useState<string | null>(null);
+  const [plot, setPlotState] = useState<PlotOptions>(loadPlotOptions);
+  const [showOptions, setShowOptions] = useState(false);
+  const setPlot = (o: PlotOptions) => { setPlotState(o); savePlotOptions(o); };
   const initial = (globalThis.localStorage?.getItem(PENDING_VIEW_KEY) as ViewId) ?? 'overview';
   const [view, setView] = useState<ViewId>(VIEWS.some((v) => v.id === initial) ? initial : initial === 'export' ? 'rvalidation' : 'overview');
 
@@ -63,13 +70,13 @@ export function ResultsDashboard() {
   const onExport = (kind: ReportKind | 'raw') => {
     const ok = kind === 'raw'
       ? sendToParent({ type: 'exportRaw', scenario })
-      : sendToParent({ type: 'export', kind, scenario, wtp, comparator: a, intervention: b, evppiGroups: st.evppiGroups });
+      : sendToParent({ type: 'export', kind, scenario, wtp, comparator: a, intervention: b, evppiGroups: st.evppiGroups, plot });
     setStatus(ok ? 'Export requested… the report sheet will appear in your workbook.' : 'Export to Sheet needs Excel: open the dashboard from the CHEHTA-PSA_APP task pane.');
   };
-  const props: ViewProps | null = data ? { payload, data, scenario, wtp, a, b, onExport, setStatus } : null;
+  const props: ViewProps | null = data ? { payload, data, scenario, wtp, a, b, plot, onExport, setStatus } : null;
 
   return (
-    <div className={s.root}>
+    <div className={`${s.root} ${s.root2}`}>
       <header className={s.header}>
         <Text weight="bold" size={500}>CHEHTA-PSA_APP</Text>
         <Dropdown value={payload.results.scenarios[scenario]?.label} selectedOptions={[String(scenario)]}
@@ -93,10 +100,15 @@ export function ResultsDashboard() {
             onChange={(_, d) => setWtp(d.value)} aria-label="Willingness-to-pay threshold" style={{ flex: 1 }} />
           <Text className={s.chip}>{fmt(wtp)}/QALY</Text>
         </div>
+        <Button appearance={showOptions ? 'primary' : 'outline'} icon={<Options20Regular />} aria-expanded={showOptions} aria-controls="plot-options" style={showOptions ? primaryButton : { border: borderBox }}
+          onClick={() => setShowOptions((v) => !v)}>
+          Plot Options {showOptions ? <ChevronUp16Regular /> : <ChevronDown16Regular />}
+        </Button>
       </header>
+      {showOptions && <PlotOptionsPanel value={plot} onChange={setPlot} />}
       <section className={s.kpis}>
         <KpiCard label={data && data.strategies.length > 1 ? `Mean INMB (${data.strategies[b]} vs ${data.strategies[a]})` : 'Mean INMB'} value={k ? fmt(k.inmb) : '—'} />
-        <KpiCard label="Prob. cost-effective @ WTP" value={k ? `${(k.p * 100).toFixed(1)}%` : '—'} accent />
+        <KpiCard label="Prob. cost-effective @ WTP" value={k ? `${(k.p * 100).toFixed(1)}%` : '—'} />
         <KpiCard label="Per-patient EVPI" value={k ? fmt(k.evpi) : '—'} />
         <KpiCard label="Iterations / Seed" value={`${payload.results.iterations.toLocaleString()} / ${payload.results.seed}`} />
       </section>

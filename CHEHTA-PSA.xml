@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Host URLs use https://chehta-bonduni.github.io/CHEHTA-PSA_APP for dev; replace with your GitHub/Cloudflare Pages origin for production. -->
+<!-- Host URLs use the GitHub Pages base https://chehta-bonduni.github.io/CHEHTA-PSA_APP; regenerate with scripts/gen-ribbon.mjs after changing it. -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
   xsi:type="TaskPaneApp">
   <Id>6f1c3a52-9d0e-4b7a-8c2e-3b5f0d7a1e94</Id>
-  <Version>0.1.0.0</Version>
+  <Version>0.2.0.0</Version>
   <ProviderName>CHEHTA, Bond University</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="CHEHTA-PSA_APP"/>
   <Description DefaultValue="Open-source probabilistic sensitivity analysis and value of information for health economic models."/>
-  <IconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-80.png"/>
+  <IconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/app-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/app-80.png"/>
   <SupportUrl DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html"/>
   <AppDomains><AppDomain>https://chehta-bonduni.github.io/CHEHTA-PSA_APP</AppDomain></AppDomains>
   <Hosts><Host Name="Workbook"/></Hosts>
@@ -29,123 +29,123 @@
             <CustomTab id="CHEHTA.Tab">
               <Group id="Grp.Inputs">
                 <Label resid="G.Inputs"/>
-                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Icon><bt:Image size="16" resid="Icon.Grp.Inputs.16"/><bt:Image size="32" resid="Icon.Grp.Inputs.32"/><bt:Image size="80" resid="Icon.Grp.Inputs.80"/></Icon>
                 <Control xsi:type="Button" id="Btn.defineDistribution">
                   <Label resid="L.defineDistribution"/>
                   <Supertip><Title resid="L.defineDistribution"/><Description resid="D.defineDistribution"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.defineDistribution.16"/><bt:Image size="32" resid="Icon.defineDistribution.32"/><bt:Image size="80" resid="Icon.defineDistribution.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineDistribution.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.defineOutput">
                   <Label resid="L.defineOutput"/>
                   <Supertip><Title resid="L.defineOutput"/><Description resid="D.defineOutput"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.defineOutput.16"/><bt:Image size="32" resid="Icon.defineOutput.32"/><bt:Image size="80" resid="Icon.defineOutput.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineOutput.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.defineCorrelation">
                   <Label resid="L.defineCorrelation"/>
                   <Supertip><Title resid="L.defineCorrelation"/><Description resid="D.defineCorrelation"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.defineCorrelation.16"/><bt:Image size="32" resid="Icon.defineCorrelation.32"/><bt:Image size="80" resid="Icon.defineCorrelation.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>defineCorrelation</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.defineSimtable">
                   <Label resid="L.defineSimtable"/>
                   <Supertip><Title resid="L.defineSimtable"/><Description resid="D.defineSimtable"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.defineSimtable.16"/><bt:Image size="32" resid="Icon.defineSimtable.32"/><bt:Image size="80" resid="Icon.defineSimtable.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineSimtable.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.defineScenarios">
                   <Label resid="L.defineScenarios"/>
                   <Supertip><Title resid="L.defineScenarios"/><Description resid="D.defineScenarios"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.defineScenarios.16"/><bt:Image size="32" resid="Icon.defineScenarios.32"/><bt:Image size="80" resid="Icon.defineScenarios.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.defineScenarios.Url"/></Action>
                 </Control>
               </Group>
               <Group id="Grp.Run">
                 <Label resid="G.Run"/>
-                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Icon><bt:Image size="16" resid="Icon.Grp.Run.16"/><bt:Image size="32" resid="Icon.Grp.Run.32"/><bt:Image size="80" resid="Icon.Grp.Run.80"/></Icon>
                 <Control xsi:type="Button" id="Btn.openSettings">
                   <Label resid="L.openSettings"/>
                   <Supertip><Title resid="L.openSettings"/><Description resid="D.openSettings"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openSettings.16"/><bt:Image size="32" resid="Icon.openSettings.32"/><bt:Image size="80" resid="Icon.openSettings.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openSettings.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.runPreflight">
                   <Label resid="L.runPreflight"/>
                   <Supertip><Title resid="L.runPreflight"/><Description resid="D.runPreflight"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.runPreflight.16"/><bt:Image size="32" resid="Icon.runPreflight.32"/><bt:Image size="80" resid="Icon.runPreflight.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.runPreflight.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.runSimulate">
                   <Label resid="L.runSimulate"/>
                   <Supertip><Title resid="L.runSimulate"/><Description resid="D.runSimulate"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.runSimulate.16"/><bt:Image size="32" resid="Icon.runSimulate.32"/><bt:Image size="80" resid="Icon.runSimulate.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.runSimulate.Url"/></Action>
                 </Control>
               </Group>
               <Group id="Grp.Value">
                 <Label resid="G.Value"/>
-                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Icon><bt:Image size="16" resid="Icon.Grp.Value.16"/><bt:Image size="32" resid="Icon.Grp.Value.32"/><bt:Image size="80" resid="Icon.Grp.Value.80"/></Icon>
                 <Control xsi:type="Button" id="Btn.openResults">
                   <Label resid="L.openResults"/>
                   <Supertip><Title resid="L.openResults"/><Description resid="D.openResults"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openResults.16"/><bt:Image size="32" resid="Icon.openResults.32"/><bt:Image size="80" resid="Icon.openResults.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>openResults</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.openCEPlane">
                   <Label resid="L.openCEPlane"/>
                   <Supertip><Title resid="L.openCEPlane"/><Description resid="D.openCEPlane"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openCEPlane.16"/><bt:Image size="32" resid="Icon.openCEPlane.32"/><bt:Image size="80" resid="Icon.openCEPlane.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>openCEPlane</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.openCEAC">
                   <Label resid="L.openCEAC"/>
                   <Supertip><Title resid="L.openCEAC"/><Description resid="D.openCEAC"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openCEAC.16"/><bt:Image size="32" resid="Icon.openCEAC.32"/><bt:Image size="80" resid="Icon.openCEAC.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>openCEAC</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.openEVPI">
                   <Label resid="L.openEVPI"/>
                   <Supertip><Title resid="L.openEVPI"/><Description resid="D.openEVPI"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openEVPI.16"/><bt:Image size="32" resid="Icon.openEVPI.32"/><bt:Image size="80" resid="Icon.openEVPI.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>openEVPI</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.openTornado">
                   <Label resid="L.openTornado"/>
                   <Supertip><Title resid="L.openTornado"/><Description resid="D.openTornado"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openTornado.16"/><bt:Image size="32" resid="Icon.openTornado.32"/><bt:Image size="80" resid="Icon.openTornado.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>openTornado</FunctionName></Action>
                 </Control>
               </Group>
               <Group id="Grp.Export">
                 <Label resid="G.Export"/>
-                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Icon><bt:Image size="16" resid="Icon.Grp.Export.16"/><bt:Image size="32" resid="Icon.Grp.Export.32"/><bt:Image size="80" resid="Icon.Grp.Export.80"/></Icon>
                 <Control xsi:type="Button" id="Btn.exportToSheet">
                   <Label resid="L.exportToSheet"/>
                   <Supertip><Title resid="L.exportToSheet"/><Description resid="D.exportToSheet"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.exportToSheet.16"/><bt:Image size="32" resid="Icon.exportToSheet.32"/><bt:Image size="80" resid="Icon.exportToSheet.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>exportToSheet</FunctionName></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.exportRBundle">
                   <Label resid="L.exportRBundle"/>
                   <Supertip><Title resid="L.exportRBundle"/><Description resid="D.exportRBundle"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.exportRBundle.16"/><bt:Image size="32" resid="Icon.exportRBundle.32"/><bt:Image size="80" resid="Icon.exportRBundle.80"/></Icon>
                   <Action xsi:type="ExecuteFunction"><FunctionName>exportRBundle</FunctionName></Action>
                 </Control>
               </Group>
               <Group id="Grp.Learn">
                 <Label resid="G.Learn"/>
-                <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                <Icon><bt:Image size="16" resid="Icon.Grp.Learn.16"/><bt:Image size="32" resid="Icon.Grp.Learn.32"/><bt:Image size="80" resid="Icon.Grp.Learn.80"/></Icon>
                 <Control xsi:type="Button" id="Btn.openBriggs">
                   <Label resid="L.openBriggs"/>
                   <Supertip><Title resid="L.openBriggs"/><Description resid="D.openBriggs"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openBriggs.16"/><bt:Image size="32" resid="Icon.openBriggs.32"/><bt:Image size="80" resid="Icon.openBriggs.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openBriggs.Url"/></Action>
                 </Control>
                 <Control xsi:type="Button" id="Btn.openAbout">
                   <Label resid="L.openAbout"/>
                   <Supertip><Title resid="L.openAbout"/><Description resid="D.openAbout"/></Supertip>
-                  <Icon><bt:Image size="16" resid="Icon.16"/><bt:Image size="32" resid="Icon.32"/><bt:Image size="80" resid="Icon.80"/></Icon>
+                  <Icon><bt:Image size="16" resid="Icon.openAbout.16"/><bt:Image size="32" resid="Icon.openAbout.32"/><bt:Image size="80" resid="Icon.openAbout.80"/></Icon>
                   <Action xsi:type="ShowTaskpane"><TaskpaneId>CHEHTA.Pane</TaskpaneId><SourceLocation resid="Taskpane.openAbout.Url"/></Action>
                 </Control>
               </Group>
@@ -165,9 +165,72 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-16.png"/>
-        <bt:Image id="Icon.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-32.png"/>
-        <bt:Image id="Icon.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icon-80.png"/>
+        <bt:Image id="Icon.Grp.Inputs.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-16.png"/>
+        <bt:Image id="Icon.Grp.Inputs.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-32.png"/>
+        <bt:Image id="Icon.Grp.Inputs.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-80.png"/>
+        <bt:Image id="Icon.defineDistribution.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-16.png"/>
+        <bt:Image id="Icon.defineDistribution.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-32.png"/>
+        <bt:Image id="Icon.defineDistribution.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/distribution-80.png"/>
+        <bt:Image id="Icon.defineOutput.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/output-16.png"/>
+        <bt:Image id="Icon.defineOutput.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/output-32.png"/>
+        <bt:Image id="Icon.defineOutput.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/output-80.png"/>
+        <bt:Image id="Icon.defineCorrelation.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/correlation-16.png"/>
+        <bt:Image id="Icon.defineCorrelation.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/correlation-32.png"/>
+        <bt:Image id="Icon.defineCorrelation.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/correlation-80.png"/>
+        <bt:Image id="Icon.defineSimtable.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simtable-16.png"/>
+        <bt:Image id="Icon.defineSimtable.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simtable-32.png"/>
+        <bt:Image id="Icon.defineSimtable.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simtable-80.png"/>
+        <bt:Image id="Icon.defineScenarios.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/scenarios-16.png"/>
+        <bt:Image id="Icon.defineScenarios.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/scenarios-32.png"/>
+        <bt:Image id="Icon.defineScenarios.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/scenarios-80.png"/>
+        <bt:Image id="Icon.Grp.Run.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-16.png"/>
+        <bt:Image id="Icon.Grp.Run.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-32.png"/>
+        <bt:Image id="Icon.Grp.Run.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-80.png"/>
+        <bt:Image id="Icon.openSettings.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/settings-16.png"/>
+        <bt:Image id="Icon.openSettings.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/settings-32.png"/>
+        <bt:Image id="Icon.openSettings.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/settings-80.png"/>
+        <bt:Image id="Icon.runPreflight.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/preflight-16.png"/>
+        <bt:Image id="Icon.runPreflight.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/preflight-32.png"/>
+        <bt:Image id="Icon.runPreflight.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/preflight-80.png"/>
+        <bt:Image id="Icon.runSimulate.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-16.png"/>
+        <bt:Image id="Icon.runSimulate.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-32.png"/>
+        <bt:Image id="Icon.runSimulate.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/simulate-80.png"/>
+        <bt:Image id="Icon.Grp.Value.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-16.png"/>
+        <bt:Image id="Icon.Grp.Value.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-32.png"/>
+        <bt:Image id="Icon.Grp.Value.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-80.png"/>
+        <bt:Image id="Icon.openResults.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-16.png"/>
+        <bt:Image id="Icon.openResults.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-32.png"/>
+        <bt:Image id="Icon.openResults.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/dashboard-80.png"/>
+        <bt:Image id="Icon.openCEPlane.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceplane-16.png"/>
+        <bt:Image id="Icon.openCEPlane.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceplane-32.png"/>
+        <bt:Image id="Icon.openCEPlane.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceplane-80.png"/>
+        <bt:Image id="Icon.openCEAC.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceac-16.png"/>
+        <bt:Image id="Icon.openCEAC.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceac-32.png"/>
+        <bt:Image id="Icon.openCEAC.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/ceac-80.png"/>
+        <bt:Image id="Icon.openEVPI.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/evpi-16.png"/>
+        <bt:Image id="Icon.openEVPI.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/evpi-32.png"/>
+        <bt:Image id="Icon.openEVPI.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/evpi-80.png"/>
+        <bt:Image id="Icon.openTornado.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/tornado-16.png"/>
+        <bt:Image id="Icon.openTornado.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/tornado-32.png"/>
+        <bt:Image id="Icon.openTornado.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/tornado-80.png"/>
+        <bt:Image id="Icon.Grp.Export.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-16.png"/>
+        <bt:Image id="Icon.Grp.Export.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-32.png"/>
+        <bt:Image id="Icon.Grp.Export.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-80.png"/>
+        <bt:Image id="Icon.exportToSheet.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-16.png"/>
+        <bt:Image id="Icon.exportToSheet.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-32.png"/>
+        <bt:Image id="Icon.exportToSheet.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/exportSheet-80.png"/>
+        <bt:Image id="Icon.exportRBundle.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/rBundle-16.png"/>
+        <bt:Image id="Icon.exportRBundle.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/rBundle-32.png"/>
+        <bt:Image id="Icon.exportRBundle.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/rBundle-80.png"/>
+        <bt:Image id="Icon.Grp.Learn.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-16.png"/>
+        <bt:Image id="Icon.Grp.Learn.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-32.png"/>
+        <bt:Image id="Icon.Grp.Learn.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-80.png"/>
+        <bt:Image id="Icon.openBriggs.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-16.png"/>
+        <bt:Image id="Icon.openBriggs.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-32.png"/>
+        <bt:Image id="Icon.openBriggs.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/briggs-80.png"/>
+        <bt:Image id="Icon.openAbout.16" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/about-16.png"/>
+        <bt:Image id="Icon.openAbout.32" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/about-32.png"/>
+        <bt:Image id="Icon.openAbout.80" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/assets/icons/about-80.png"/>
       </bt:Images>
       <bt:Urls>
         <bt:Url id="Taskpane.Url" DefaultValue="https://chehta-bonduni.github.io/CHEHTA-PSA_APP/taskpane.html"/>

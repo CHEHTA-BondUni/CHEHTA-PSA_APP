@@ -8,7 +8,7 @@ Built with Office.js (ExcelApi 1.14 baseline, 1.15+ feature-detected), React 18,
 
 ## Key features
 
-- **Original dashboard design** — Bond Navy `#003663` primary with Bond Gold `#F1B821` accents (gold backgrounds always carry navy text), colour-blind-safe chart palettes, Fluent light and dark themes.
+- **Clean dashboard design**: a single white / black / dark-grey theme (white surfaces, black text, `#4B5563` borders, shaded `#F3F4F6` headers), monochrome line-art ribbon icons, and a Plot Options panel with Monochrome (default), Navy Accent and Colorblind-Safe (Okabe–Ito) palettes.
 - **Sampling** — Latin Hypercube (default) or Monte Carlo, with a lockable seed for exactly reproducible runs.
 - **Correlation** — Iman–Conover rank correlation with a matrix editor, PSD validation and nearest-correlation repair; Cholesky-based multivariate normal.
 - **Hybrid evaluation engine** — an in-memory DAG formula evaluator runs the workbook model fast; formulas it cannot evaluate (volatile functions, `VLOOKUP`, unresolved names, …) are flagged by the Pre-Flight Validator and, only after you confirm, run through a native Excel recalculation fallback with `try/finally` restoration of every original formula.

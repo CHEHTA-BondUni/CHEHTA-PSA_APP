@@ -7,7 +7,7 @@ import type { SimulationResults } from '../engine/runner';
 import { ceac, effectivePopulation, evpi, evppi, fromScenario, meanInmb, nmbMatrix, wtpGrid } from '../heor';
 import type { CorrelationSpec } from '../config/psaConfigService';
 import { normalizeRef } from '../evaluator/refs';
-import { bond, chartPalette } from '../theme/bondTheme';
+import { brand as bond, PALETTES } from '../theme/theme';
 import { downloadText, safeNames, toCsv } from './csv';
 import type { ReportContext } from './reportTables';
 
@@ -96,7 +96,7 @@ export function buildRScript(ctx: ValidationContext, csvInfo: ValidationCsv, app
   const res = ctx.results;
   const a = (ctx.comparator ?? 0) + 1, b = (ctx.intervention ?? Math.min(1, d.strategies.length - 1)) + 1;
   const pop = ctx.population;
-  const palette = [bond.navy, bond.gold, ...chartPalette.slice(2)];
+  const palette = [bond.navy, bond.gold, ...PALETTES.okabeIto.series.slice(0, 5)];
   const inputs = res.inputs.map((inp, j) =>
     `  list(col = ${rstr(csvInfo.inputCols[j])}, label = ${rstr(inp.label)}, cell = ${rstr(inp.cell)}, fn = ${rstr(inp.fn)}, params = ${rvec(inp.params)}, component = ${inp.component ?? 'NA'}, cov = ${inp.cov ? rmat(inp.cov) : 'NULL'})`);
   const cors = (ctx.correlations ?? [])

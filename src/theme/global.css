@@ -1,0 +1,11 @@
+/* CHEHTA-PSA_APP global surface styles — single light theme (white / black / dark grey). */
+html, body, #root { background: #ffffff; color: #000000; margin: 0; }
+body { font-family: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; }
+.fui-Card { border: 1px solid #4b5563; box-shadow: none; background: #ffffff; border-radius: 4px; }
+.fui-Input, .fui-Dropdown, .fui-Textarea, .fui-SpinButton, .fui-Combobox { border-color: #4b5563; background: #ffffff; }
+table.chehta-table { border-collapse: collapse; width: 100%; font-size: 13px; border: 1px solid #4b5563; }
+table.chehta-table th { background: #f3f4f6; color: #000000; font-weight: 700; text-align: left; padding: 5px 8px; border-bottom: 1px solid #4b5563; }
+table.chehta-table td { padding: 4px 8px; border-bottom: 1px solid #e5e7eb; color: #000000; }
+/* Active tabs: shaded header style with bold black text and a dark-grey bottom rule. */
+.fui-Tab[aria-selected="true"] { background: #f3f4f6; border-bottom: 1px solid #4b5563; }
+.fui-Tab[aria-selected="true"] .fui-Tab__content { font-weight: 700; color: #000000; }

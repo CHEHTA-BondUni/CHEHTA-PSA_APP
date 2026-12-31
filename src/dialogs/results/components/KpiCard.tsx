@@ -1,11 +1,12 @@
-import { Card, Text, tokens } from '@fluentui/react-components';
-import { bond } from '../../../theme/bondTheme';
+import { Text } from '@fluentui/react-components';
+import { borderBox, headerBar, ui } from '../../../theme/theme';
 
-export function KpiCard({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
+/** KPI tile: shaded header label over a white value area, boxed in dark grey. */
+export function KpiCard({ label, value }: { label: string; value: string }) {
   return (
-    <Card style={{ borderTop: `4px solid ${accent ? bond.gold : bond.navy}` }}>
-      <Text size={200} style={{ color: tokens.colorNeutralForeground3 }}>{label}</Text>
-      <Text size={600} weight="bold" style={{ color: tokens.colorBrandForeground1 }}>{value}</Text>
-    </Card>
+    <div style={{ border: borderBox, borderRadius: 4, background: ui.bg, overflow: 'hidden' }}>
+      <div style={{ ...headerBar, padding: '4px 10px', fontSize: 12 }}>{label}</div>
+      <Text as="p" size={600} weight="bold" style={{ color: ui.text, margin: 0, padding: '8px 10px' }}>{value}</Text>
+    </div>
   );
 }

@@ -3,25 +3,27 @@ import {
   Badge, Button, Card, Dropdown, Field, Input, MessageBar, MessageBarBody, Option, Text, makeStyles, tokens,
 } from '@fluentui/react-components';
 import { Add20Regular, Delete20Regular, Save20Regular, Wrench20Regular } from '@fluentui/react-icons';
-import { bond } from '../../theme/bondTheme';
+import { borderBox, headerBar, primaryButton, ui } from '../../theme/theme';
 import { nearestCorrelationMatrix, validateCorrelationMatrix } from '../../engine/correlation';
 import { loadConfigFromWorkbook, saveConfigToWorkbook, type CorrelationSpec, type PSAConfig } from '../../config/psaConfigService';
 import { addInput, identity, removeInput, setSymmetric } from './matrixState';
 
 const useStyles = makeStyles({
-  header: { background: bond.navy, color: bond.white, padding: '12px 20px', borderBottom: `4px solid ${bond.gold}` },
+  header: { ...headerBar, padding: '12px 20px' },
   body: { padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '14px' },
   table: { borderCollapse: 'collapse' },
-  th: { padding: '4px 6px', fontWeight: 600, textAlign: 'center', backgroundColor: bond.navy, color: bond.white, minWidth: '90px' },
-  td: { padding: '2px', border: `1px solid ${tokens.colorNeutralStroke2}` },
+  th: { padding: '4px 6px', fontWeight: 600, textAlign: 'center', backgroundColor: ui.header, color: ui.text, borderBottom: borderBox, minWidth: '90px' },
+  td: { padding: '2px', border: `1px solid ${ui.grid}` },
   row: { display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'end' },
-  gold: { backgroundColor: bond.gold, color: bond.onGold },
+  gold: { backgroundColor: ui.bg, color: ui.text, border: borderBox },
+  ok: { backgroundColor: ui.header, color: ui.text, border: borderBox, fontWeight: 700 },
 });
 
-/** Diverging cell tint: navy for positive, gold for negative (colourblind-distinguishable). */
+/** Monochrome diverging cell tint: grey density for |ρ|; negative values are additionally hatched. */
 const tint = (v: number) => {
-  const a = Math.min(1, Math.abs(v)) * 0.45;
-  return v >= 0 ? `rgba(0,54,99,${a})` : `rgba(241,184,33,${a})`;
+  const a = (Math.min(1, Math.abs(v)) * 0.3).toFixed(3);
+  const fill = `rgba(17,17,17,${a})`;
+  return v >= 0 ? fill : `repeating-linear-gradient(135deg, ${fill} 0 4px, rgba(255,255,255,0) 4px 7px)`;
 };
 
 export function CorrelationEditor() {
@@ -120,13 +122,13 @@ export function CorrelationEditor() {
 
         <div className={s.row}>
           {validation.valid
-            ? <Badge appearance="filled" color="success">Valid · PSD (λmin = {validation.minEigenvalue.toFixed(4)})</Badge>
-            : <Badge appearance="filled" className={s.gold}>Not valid</Badge>}
+            ? <Badge appearance="outline" className={s.ok}>Valid · PSD (λmin = {validation.minEigenvalue.toFixed(4)})</Badge>
+            : <Badge appearance="outline" className={s.gold}>Not valid</Badge>}
           <Button icon={<Wrench20Regular />} disabled={validation.valid}
             onClick={() => { setMatrix(nearestCorrelationMatrix(matrix).matrix); setDrafts({}); }}>
             Use nearest valid matrix
           </Button>
-          <Button appearance="primary" icon={<Save20Regular />} style={{ backgroundColor: bond.navy }} disabled={!cfg} onClick={() => void save()}>
+          <Button appearance="primary" icon={<Save20Regular />} style={primaryButton} disabled={!cfg} onClick={() => void save()}>
             Save to _PSA_Config
           </Button>
         </div>

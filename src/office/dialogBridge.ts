@@ -4,6 +4,7 @@
  * window.postMessage when previewing in a browser. The dialog sends export requests back.
  */
 import type { SimulationResults } from '../engine/runner';
+import type { PlotOptions } from '../theme/plotOptions';
 import type { DeterministicTornado, PopulationSpec } from '../heor';
 import type { CorrelationSpec } from '../config/psaConfigService';
 import type { ReportKind } from '../exports/reportTables';
@@ -28,7 +29,7 @@ export interface DashboardPayload {
 
 export type DashboardRequest =
   | { type: 'ready' }
-  | { type: 'export'; kind: ReportKind; scenario: number; wtp: number; comparator: number; intervention: number; evppiGroups: { name: string; params: number[] }[] }
+  | { type: 'export'; kind: ReportKind; scenario: number; wtp: number; comparator: number; intervention: number; evppiGroups: { name: string; params: number[] }[]; plot?: PlotOptions }
   | { type: 'exportRaw'; scenario: number };
 
 type ChildMessage = { type: 'chunk'; i: number; n: number; data: string } | { type: 'none' } | { type: 'status'; text: string };

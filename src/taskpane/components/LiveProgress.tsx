@@ -1,6 +1,6 @@
 import { Button, Card, ProgressBar, Text } from '@fluentui/react-components';
 import { Dismiss20Regular } from '@fluentui/react-icons';
-import { bond } from '../../theme/bondTheme';
+import { ui } from '../../theme/theme';
 import type { SimulationProgress } from '../../engine/runner';
 
 export function formatEta(ms: number): string {
@@ -12,7 +12,7 @@ export function formatEta(ms: number): string {
 export function LiveProgress({ p, onCancel, cancelling }: { p: SimulationProgress; onCancel: () => void; cancelling: boolean }) {
   const frac = (p.scenario - 1 + p.iteration / p.iterations) / p.scenarios;
   return (
-    <Card style={{ borderLeft: `4px solid ${bond.gold}` }} aria-live="polite">
+    <Card style={{ borderLeft: `4px solid ${ui.text}` }} aria-live="polite">
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <Text weight="semibold">{p.iteration.toLocaleString()} / {p.iterations.toLocaleString()}</Text>
         <Text>Sim {p.scenario} of {p.scenarios}</Text>

@@ -1,14 +1,15 @@
 import { Badge, Card, Link, Text, makeStyles, tokens } from '@fluentui/react-components';
 import { ErrorCircle16Filled, Warning16Filled, Info16Regular, CheckmarkCircle20Filled } from '@fluentui/react-icons';
-import { bond } from '../../theme/bondTheme';
+import { borderBox, ui } from '../../theme/theme';
 import type { PreflightIssue, PreflightReport } from '../../validation/preflight';
 
 const useStyles = makeStyles({
   head: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' },
   list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '6px' },
   item: { display: 'grid', gridTemplateColumns: '18px 1fr', gap: '6px', alignItems: 'start', fontSize: tokens.fontSizeBase200 },
-  gold: { backgroundColor: bond.gold, color: bond.onGold },
-  navy: { backgroundColor: bond.navy, color: bond.white },
+  gold: { backgroundColor: ui.bg, color: ui.text, border: borderBox },
+  blocked: { backgroundColor: ui.bg, color: ui.text, border: `2px solid ${ui.text}`, fontWeight: 700 },
+  navy: { backgroundColor: ui.header, color: ui.text, border: borderBox, fontWeight: 700 },
 });
 
 const ICON = {
@@ -27,7 +28,7 @@ export function PreflightPanel({ report, onSelectCell }: { report: PreflightRepo
         <Text weight="semibold">Pre-Flight Check</Text>
         {report.canRun
           ? <Badge className={s.navy} icon={<CheckmarkCircle20Filled />}>Ready to run</Badge>
-          : <Badge color="danger">Blocked: {report.errors} error{report.errors === 1 ? '' : 's'}</Badge>}
+          : <Badge appearance="outline" className={s.blocked} icon={ICON.error}>Blocked: {report.errors} error{report.errors === 1 ? '' : 's'}</Badge>}
         {report.warnings > 0 && <Badge className={s.gold}>{report.warnings} warning{report.warnings === 1 ? '' : 's'}</Badge>}
         {report.requiresFallback && <Badge appearance="outline">Excel fallback needed</Badge>}
       </div>

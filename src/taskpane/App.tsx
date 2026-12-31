@@ -4,7 +4,7 @@ import {
   Input, MessageBar, MessageBarBody, Option, Spinner, Switch, Tab, TabList, Text, makeStyles, tokens,
 } from '@fluentui/react-components';
 import { Play24Filled, CheckmarkCircle24Regular, DataArea24Regular, ArrowDownload20Regular, TableSimple20Regular } from '@fluentui/react-icons';
-import { bond } from '../theme/bondTheme';
+import { borderBox, headerBar, primaryButton, ui } from '../theme/theme';
 import { DEFAULT_CONFIG, loadConfigFromWorkbook, saveConfigToWorkbook, type PSAConfig } from '../config/psaConfigService';
 import { detectExcelApiLevel, isInExcel } from '../office/host';
 import { createExcelAdapter, loadWorkbookModel, readRangeNumbers, selectCell, writeModelToWorkbook } from '../office/excelWorkbook';
@@ -29,11 +29,11 @@ import { computeOneWay, reportContext, type RunRecord } from './payload';
 import { initialView, tabForView, type PaneTab } from './routing';
 
 const useStyles = makeStyles({
-  header: { background: bond.navy, color: bond.white, padding: '14px 16px', borderBottom: `4px solid ${bond.gold}` },
+  header: { ...headerBar, padding: '12px 16px' },
   body: { padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '12px' },
-  run: { backgroundColor: bond.navy, color: bond.white, height: '44px', fontSize: tokens.fontSizeBase400 },
-  secondary: { border: `1px solid ${bond.navy}` },
-  goldBadge: { backgroundColor: bond.gold, color: bond.onGold },
+  run: { ...primaryButton, height: '44px', fontSize: tokens.fontSizeBase400 },
+  secondary: { border: borderBox, backgroundColor: ui.bg, color: ui.text },
+  badge: { backgroundColor: ui.bg, color: ui.text, border: borderBox },
 });
 
 type Msg = { intent: 'info' | 'warning' | 'error' | 'success'; text: string };
@@ -237,7 +237,7 @@ export function App() {
                     ))}
                   </div>
                 ))}
-                {results.invalidIterations > 0 && <Badge className={s.goldBadge}>{results.invalidIterations} invalid iterations</Badge>}
+                {results.invalidIterations > 0 && <Badge className={s.badge}>{results.invalidIterations} invalid iterations</Badge>}
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   <Button size="small" icon={<ArrowDownload20Regular />} onClick={() => { try { downloadValidationBundle(validationCtx(run)); } catch (e) { setMsg({ intent: 'error', text: String(e) }); } }}>R validation bundle</Button>
                   <Button size="small" icon={<ArrowDownload20Regular />} onClick={() => { const t = rawDataTable(results, 0); downloadText('chehta_psa_raw_Sim1.csv', toCsv(t.headers, t.rows), 'text/csv'); }}>Raw CSV</Button>
@@ -261,7 +261,7 @@ export function App() {
         <Button appearance="primary" className={s.run} icon={<Play24Filled />} disabled={running} onClick={() => void simulate()}>Run Simulation</Button>
         <Button className={s.secondary} icon={<CheckmarkCircle24Regular />} disabled={running} onClick={() => void preflight().catch((e) => setMsg({ intent: 'error', text: String(e) }))}>Pre-Flight Check</Button>
         <Button className={s.secondary} icon={<DataArea24Regular />} onClick={openResults}>Open Results Dashboard</Button>
-        <div><Badge className={s.goldBadge} appearance="filled">{api ? `ExcelApi 1.${api}` : 'Preview mode'}</Badge></div>
+        <div><Badge className={s.badge} appearance="outline">{api ? `ExcelApi 1.${api}` : 'Preview mode'}</Badge></div>
       </div>
 
       <Dialog open={fallbackAsk !== null} modalType="alert">
@@ -274,7 +274,7 @@ export function App() {
             </DialogContent>
             <DialogActions>
               <Button onClick={() => answerFallback('cancel')}>Cancel</Button>
-              <Button appearance="primary" style={{ backgroundColor: bond.navy }} disabled={!inExcel} onClick={() => answerFallback('excel')}>Run via Excel (Slower)</Button>
+              <Button appearance="primary" style={primaryButton} disabled={!inExcel} onClick={() => answerFallback('excel')}>Run via Excel (Slower)</Button>
             </DialogActions>
           </DialogBody>
         </DialogSurface>

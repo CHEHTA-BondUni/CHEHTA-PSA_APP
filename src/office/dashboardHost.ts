@@ -23,7 +23,7 @@ export async function handleDashboardRequest(req: DashboardRequest): Promise<str
   if (!rec) return 'No simulation available; run one from the task pane first.';
   if (!isInExcel()) return 'Export to Sheet requires Excel.';
   if (req.type === 'exportRaw') return `Exported to worksheet ${await exportRawDataToSheet(reportContext(rec, { scenario: req.scenario, wtp: rec.config.wtpThreshold }))}.`;
-  if (req.type === 'export') return `Exported to worksheet ${await exportReportToSheet(req.kind, reportContext(rec, req))}.`;
+  if (req.type === 'export') return `Exported to worksheet ${await exportReportToSheet(req.kind, reportContext(rec, req), req.plot)}.`;
   return '';
 }
 
